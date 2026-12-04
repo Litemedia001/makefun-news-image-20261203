@@ -1,10 +1,9 @@
-import { mkdir, copyFile } from "node:fs/promises";
-import path from "node:path";
+import { copyFileSync, mkdirSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const OUTPUT_DIR = "/output";
+const source = fileURLToPath(new URL("./entry.png", import.meta.url));
+const outputDir = resolve(process.env.MAKEFUN_OUTPUT_DIR || "/output");
 
-await mkdir(OUTPUT_DIR, { recursive: true });
-await copyFile(
-  path.join(import.meta.dirname, "entry.png"),
-  path.join(OUTPUT_DIR, "entry.png"),
-);
+mkdirSync(outputDir, { recursive: true });
+copyFileSync(source, resolve(outputDir, "entry.png"));
